@@ -12,19 +12,19 @@ source,target,tgt_lng
 ウマ娘 プリティーダービー 新時代の扉,赛马娘 Pretty Derby 新时代之门,zh-CN
 新時代の扉,新时代之门,zh-CN
 スターブロッサム,樱花绽放,zh-CN
-うまよん,赛马娘四格,zh-CN
-うまゆる,赛马娘 悠哉小剧场,zh-CN
-うまぴょい伝説,马儿蹦跳传说,zh-CN
-ぱかライブTV,啪咔直播TV,zh-CN
-ぱかチューブっ！,啪咔频道！,zh-CN
-ウマスタ,马娘社交平台,zh-CN
-ウマチューバー,马娘视频博主,zh-CN
+うまよん,马四格,zh-CN
+うまゆる,うまゆる,zh-CN
+うまぴょい伝説,马儿跳传说,zh-CN
+ぱかライブTV,PakaLive TV,zh-CN
+ぱかチューブっ！,PakaTube,zh-CN
+ウマスタ,UmaSta,zh-CN
+ウマチューバー,UmaTuber,zh-CN
 ウマ耳,马耳,zh-CN
 ウマソウル,马魂,zh-CN
 担当ウマ娘,担当赛马娘,zh-CN
-担当トレーナー,专属训练员,zh-CN
+担当トレーナー,担当训练员,zh-CN
 トレーナーさん,训练员,zh-CN
-トレーナーちゃん,小训练员,zh-CN
+トレーナーちゃん,训练员酱,zh-CN
 トレーナー君,训练员君,zh-CN
 トレっち,训练员亲,zh-CN
 中央トレセン学園,中央特雷森学园,zh-CN
@@ -38,9 +38,9 @@ source,target,tgt_lng
 選抜レース,选拔赛,zh-CN
 併走トレーニング,并跑训练,zh-CN
 勝負服,决胜服,zh-CN
-ウイニングライブ,胜利演唱会,zh-CN
-ウィニングライブ,胜利演唱会,zh-CN
-ライブシアター,演唱会剧场,zh-CN
+ウイニングライブ,Winning Live,zh-CN
+ウィニングライブ,Winning Live,zh-CN
+ライブシアター,Live剧场,zh-CN
 チームスピカ,Spica队,zh-CN
 チーム＜スピカ＞,Spica队,zh-CN
 チームリギル,Rigil队,zh-CN
@@ -54,19 +54,19 @@ source,target,tgt_lng
 チーム競技場,团队竞技场,zh-CN
 チャンピオンズミーティング,冠军集会,zh-CN
 チャンミ,冠军集会,zh-CN
-リーグ オブ ヒーローズ,英雄联赛,zh-CN
-リーグオブヒーローズ,英雄联赛,zh-CN
+リーグ オブ ヒーローズ,LOH,zh-CN
+リーグオブヒーローズ,LOH,zh-CN
 レジェンドレース,传奇赛事,zh-CN
 デイリーレジェンドレース,每日传奇赛事,zh-CN
 デイリーレース,每日赛事,zh-CN
 ルームマッチ,房间赛,zh-CN
 練習パートナー,练习伙伴,zh-CN
-サークルPt,社团点数,zh-CN
-フレンドPt,好友点数,zh-CN
-サポートPt,支援点数,zh-CN
-ジュエル,宝石,zh-CN
-有償ジュエル,付费宝石,zh-CN
-無償ジュエル,免费宝石,zh-CN
+サークルPt,社团Pt,zh-CN
+フレンドPt,好友Pt,zh-CN
+サポートPt,支援Pt,zh-CN
+ジュエル,萝卜,zh-CN
+有償ジュエル,付费萝卜,zh-CN
+無償ジュエル,免费萝卜,zh-CN
 マニー,金币,zh-CN
 女神像,女神像,zh-CN
 虹の解放結晶,彩虹解放结晶,zh-CN
