@@ -28,7 +28,11 @@
 | race | 跑法、赛道、赛事与赛场 |
 | skill | 常见技能名 |
 
-译名沿用本库习惯，并参考[赛马娘 Wiki 中日文对比表](https://wiki.biligame.com/umamusume/中日文对比表)、[用语集](https://wiki.biligame.com/umamusume/用语集)、[萌娘百科译名对照表](https://moegirl.uk/赛马娘_Pretty_Derby/译名对照表)和[芦毛灰姑娘动画角色页](https://anime-cinderellagray.com/character/)。尚无统一简中译名时采用社区常用译名或暂译。角色与原型马分开处理，例如ヴェニュスパーク译作「金星复活节」。
+### 译名原则
+
+**简中玩家社区的通行译名优先。** 官网用于核对日文原名和角色名单。官方中文译名与广泛使用的社区译名不同时，采用社区译名。例如「ヴィブロス」译作「[强击](https://wiki.biligame.com/umamusume/强击)」，「ヴェニュスパーク」沿用[玩家汉化](https://www.bilibili.com/opus/893851714438823956)中的「卓芙」。
+
+判断用法时，交叉参考玩家攻略、汉化作品、[赛马娘 Wiki](https://wiki.biligame.com/umamusume/中日文对比表)和[萌娘百科译名对照表](https://moegirl.uk/赛马娘_Pretty_Derby/译名对照表)。若多种译法并存且没有明显共识，优先保留本库已有译名。新增词条可参考官方译名或暂译。修改全名时也要检查昵称与称呼。
 
 ### 构建与校验
 
