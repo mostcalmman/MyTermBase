@@ -1,1 +1,3 @@
-merged/
+__pycache__/
+/merged/*
+!/merged/*.csv

@@ -1,59 +1,70 @@
-# Umamusume Term Base · 赛马娘术语库
+# MyTermBase
 
-用于沉浸式翻译的日文 → 简体中文词库。**[下载合并 CSV](https://raw.githubusercontent.com/mostcalmman/Uma-Term-Base/main/merged/zh_Hans_merged.csv)** · [浏览分类源文件](zh_Hans/)
+为沉浸式翻译维护的日文 → 简体中文术语库。每个主题都是独立子集，按需下载，分别启用。
 
-截至 2026-12-20，共 864 条。已按 [Cygames 日文官网角色页](https://umamusume.jp/character/)核对 175 个日文全名，包含主名单 146 人及其他角色 29 人。另收录部分动画、漫画角色和昵称，以及[全部 15 个育成剧本](https://umamusume.jp/contents/game/scenario/)、常用育成术语、赛事和代表性技能。不同服装共用角色名。未穷举路人角色和全部技能。
+| 子集 | 词条 | 内容 | 导入文件 |
+| --- | ---: | --- | --- |
+| [赛马娘 · umamusume](subsets/umamusume/) | 864 | 角色、昵称、育成、赛事、技能与剧本 | [下载 umamusume.csv](https://raw.githubusercontent.com/mostcalmman/MyTermBase/main/merged/umamusume.csv) |
+| [lovelive](subsets/lovelive/) | 526 | 角色、组合、学校、作品、演出与游戏 | [下载 lovelive.csv](https://raw.githubusercontent.com/mostcalmman/MyTermBase/main/merged/lovelive.csv) |
 
 ## 在 Chrome 中使用
 
-1. 下载 [zh_Hans_merged.csv](merged/zh_Hans_merged.csv)。如浏览器直接显示文本，可按 Ctrl+S 保存为 CSV。
-2. 打开沉浸式翻译的「设置 → AI 术语库 → 我的术语库 → 新建术语库 → CSV 导入」，选择合并文件，命名并保存。
-3. 启用新库，目标语言选「简体中文」，使用支持术语库的 AI 翻译服务。更新时先导出旧库备份，再停用旧版，避免同一原文出现多种译法。
+1. 保存上表中所需的 CSV。如果浏览器直接显示文本，按 Ctrl+S 保存。
+2. 在沉浸式翻译的「设置 → AI 术语库 → 我的术语库」中选择「新建术语库 → CSV 导入」。每个文件单独建库，保存并启用。
+3. 选择简体中文和支持术语库的 AI 翻译服务。可按网站限制各库的适用范围，避免同名词在不同作品中冲突。
 
-只需导入合并文件一次。仓库有更新时需重新导入。若「先行」「根性」等词影响其他主题的翻译，可在词库内将适用网站从 `*` 改为常用站点。扩展会跳过部分网页元素，术语只作用于送去翻译的文本。详见[沉浸式翻译说明](https://immersivetranslate.com/zh-Hans/docs/advanced/)。
+GitHub 更新后需手动同步。建议先导出现有词库备份，再更新对应的库。若需移除上游已删除的词条，可新建一份词库并停用旧版。扩展可能跳过部分网页元素，详见[沉浸式翻译说明](https://immersivetranslate.com/zh-Hans/docs/advanced/)。
 
-## 分类维护
+原 Uma-Term-Base 的 `merged/zh_Hans_merged.csv` 已更名为 `merged/umamusume.csv`。迁移时赛马娘的词条和排序均未改变。已有用户无需重复导入。
 
-只编辑 `zh_Hans/` 下对应的源文件。所有 CSV 均为 UTF-8，表头为 `source,target,tgt_lng`，简体中文使用 `zh-CN`。
+## 如何维护
 
-| 文件前缀 | 内容 |
+只编辑 `subsets/` 下的分类 CSV，提交时带上该子集生成的 CSV。示例目录如下。
+
+```text
+subsets/
+  umamusume/
+    characters/roster.csv
+    characters/npc.csv
+    game/races.csv
+    basic.csv
+  lovelive/
+    characters/muse.csv
+    characters/aqours.csv
+    groups.csv
+    titles.csv
+merged/
+  umamusume.csv
+  lovelive.csv
+```
+
+`subsets/` 下每个一级目录对应一份独立产物。内部可继续嵌套目录。构建会递归收集该子集内的 CSV，按原文从长到短排列，写入 `merged/<子集名>.csv`。全量构建也逐库输出，不生成跨主题总表。
+
+新增子集时，用小写英文字母、数字、下划线或连字符命名目录，例如 `subsets/example/`。新建至少一份含数据的 UTF-8 CSV。表头和行格式如下。
+
+```csv
+source,target,tgt_lng
+ラブライブ,lovelive,zh-CN
+```
+
+优先采用简中社区广泛接受的译名。多种译法并存且无明显共识时，尽量保留已有译名。修改全名时同步检查昵称、称呼和复合标题。
+
+## 构建和检查
+
+使用 Python 3.9 或更新版本，只依赖标准库。可在项目根目录运行下列命令。
+
+| 用途 | 命令 |
 | --- | --- |
-| name | 日文官网主名单，按官网顺序排列 |
-| npc | 官网其他角色、游戏原创角色和相关人物 |
-| media | 动画、漫画、剧场版角色及称呼 |
-| alias | 昵称、略称、带职务的称呼 |
-| basic | 作品、学园、队伍、活动与道具 |
-| training | 属性、适性、因子、训练与支援卡 |
-| scenario | 育成剧本名、简称与专属机制 |
-| race | 跑法、赛道、赛事与赛场 |
-| skill | 常见技能名 |
+| 分别构建全部子集 | `python merge.py` |
+| 只更新一个子集 | `python merge.py lovelive` |
+| 检查全部产物、遗漏及残留文件 | `python merge.py --check` |
+| 只验证赛马娘 | `python merge.py umamusume --check` |
+| 运行测试 | `python -m unittest discover -s tests -v` |
 
-### 译名原则
-
-**简中玩家社区的通行译名优先。** 官网用于核对日文原名和角色名单。官方中文译名与广泛使用的社区译名不同时，采用社区译名。例如「ヴィブロス」译作「[强击](https://wiki.biligame.com/umamusume/强击)」，「ヴェニュスパーク」沿用[玩家汉化](https://www.bilibili.com/opus/893851714438823956)中的「卓芙」。
-
-判断用法时，交叉参考玩家攻略、汉化作品、[赛马娘 Wiki](https://wiki.biligame.com/umamusume/中日文对比表)和[萌娘百科译名对照表](https://moegirl.uk/赛马娘_Pretty_Derby/译名对照表)。若多种译法并存且没有明显共识，优先保留本库已有译名。新增词条可参考官方译名或暂译。修改全名时也要检查昵称与称呼。
-
-### 构建与校验
-
-需要 Python 3.9 或更高版本，仅用标准库。仓库根目录下运行以下命令。
-
-```sh
-python merge.py zh_Hans
-python merge.py zh_Hans --check
-```
-
-也可使用原有命令 `bash merge.sh zh_Hans`。脚本检查列数、表头、空值、首尾空白、语言和重复原文，按原文长度降序输出。提交时同时包含分类源文件和生成的 `merged/zh_Hans_merged.csv`。请勿直接修改合并文件。
-
-要复核官网是否新增角色，可下载最新的日文角色页并检查全名。HTML 仅用于本地校验。
-
-```sh
-curl -fLsS https://umamusume.jp/character/ -o merged/official.html
-python merge.py zh_Hans --check --roster merged/official.html
-```
+也可使用 `bash merge.sh`，参数与 Python 入口相同。旧命令中的 `zh_Hans` 请改为具体的子集名。脚本检查表头、空值、列数、首尾空白、目标语言和各子集内部的重复原文。不同子集可以独立定义同一原文。
 
 ## English
 
-Japanese to Simplified Chinese glossary for Umamusume. Import the [merged CSV](merged/zh_Hans_merged.csv) into Immersive Translate's AI glossary and select Simplified Chinese. Edit the category CSVs in `zh_Hans/`, rebuild with `python merge.py zh_Hans`, then commit the sources and merged CSV together.
+MyTermBase maintains separate Japanese-to-Simplified-Chinese glossaries for Immersive Translate. Import one file per glossary from [merged/](merged/). Edit CSV files under [subsets/](subsets/) and run `python merge.py` to rebuild each glossary independently.
 
-反馈与贡献欢迎提交 Issue 或联系 kitawhite01@gmail.com。
+欢迎提交 Issue 或联系 kitawhite01@gmail.com。
